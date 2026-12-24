@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Biscoff Studios</title>
-<meta name="claude:search" content="Portfolio website for Biscoff Studios, a reel editing studio, titled The Biscoff Edition. Eleven numbered chapters, from talking heads and AI reels to delivery and booking, each open on a layered Renaissance-style painting with a giant title, then tear away to parchment holding playable reels. Has 48 reels with search and a video player.">
+<meta name="claude:search" content="Portfolio website for Biscoff Studios, a reel editing studio, titled The Biscoff Edition. Eleven numbered chapters, from talking heads and AI reels to process and booking, each open on a layered Renaissance-style painting with a giant title, then tear away to parchment holding playable reels. Has 48 reels with search and a video player.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Newsreader:opsz,wght@6..72,300;6..72,400&family=Imperial+Script&display=swap">
 <style>
 :root{color-scheme:light;--light:#f7f7ee;--dark:#292919;--paper:#dcdcd0;--mid:#5c5c4e;--grey:#737366;--g:12px;--gm:clamp(12px,1vw,16px);--side:20vw;--sans:"Inter Tight",Helvetica,Arial,sans-serif;--serif:Newsreader,Georgia,"Times New Roman",serif;--ease:cubic-bezier(.4,0,.2,1)}
@@ -102,6 +102,7 @@ main{position:relative;z-index:2}#top{height:150svh}
 .list{background:var(--paper) var(--grain,none);padding:60px 12.8px;display:grid;grid-template-columns:1fr 1fr;gap:30px 12px}
 .list li>*{display:grid;grid-template-columns:156px minmax(0,240px);gap:12px;width:100%;transition:color .2s}.list span{color:#6a6a5d;font-weight:600}
 .list button:hover h3,.list a:hover h3{text-decoration:underline;text-underline-offset:2px}
+#process .feat{min-height:0;padding-bottom:110px}
 .gap{height:130svh}
 .tink{padding:36svh 6px 30svh 0}.tink .n1{margin:30px 0 14px;max-width:14em}.tink .vid{width:100%;margin-top:28px}
 #book{color:var(--dark)}#book .panel{padding:30px 12px 90px}#book .panel .h4{margin-bottom:60px}#book .list{background:none;padding:40px 0}#book .logo{width:min(420px,80%);height:auto;margin-top:70px}
@@ -148,9 +149,9 @@ dialog video{height:min(calc(100dvh - 130px),900px);max-width:calc(100vw - 24px)
 </header>
 <svg id="frame" aria-hidden="true"><rect width="100%" height="100%" pathLength="1"/></svg>
 <h1 id="ttl"><a href="#top" aria-label="The Biscoff Edition"><s>The</s><br><s>Bis</s><i>co</i><s>ff</s><br><s>Edition</s></a></h1>
-<p id="tag" class="n3">Reels, edited in 24 hours.<br>48 to watch.</p>
+<p id="tag" class="n3">Talking heads, ads and AI reels.<br>48 to watch.</p>
 <nav id="nav" aria-label="Chapters"></nav>
-<div id="legal">© Biscoff Studios<a href="https://www.instagram.com/biscoff.studios/">@biscoff.studios</a><a href="#book">Painting credits</a></div>
+<div id="legal">© Biscoff Studios<a href="https://www.instagram.com/biscoff.studios/">@biscoff.studios</a></div>
 <main id="main"><section id="top"></section></main>
 <dialog id="player" aria-labelledby="pt"><video id="pv" controls playsinline></video><p id="pt"></p><button id="px" aria-label="Close">×</button><button id="pp" aria-label="Previous reel">‹</button><button id="pn" aria-label="Next reel">›</button></dialog>
 <script>
@@ -231,8 +232,8 @@ const CHAPTERS=[
  a:['Made for the feed','Classroom comedy, a game-style trailer and a reel told by an answer sheet.',['trending-topics-video-1','trending-topics-video-2','trending-topics-video-3']]},
 {id:'estate',t:'Real estate',art:'estate',p:'Walkthroughs, interiors and aerial films for homes, plots and communities.',
  b:['Walk them through it','A presenter on site or a quiet film of the rooms.',['real-estate','real-estate-1']],tink:['Seen from the air','Plot location and surroundings, filmed by drone in full width.','real-estate-video-horizontal']},
-{id:'delivery',t:'Delivery',art:'horse',p:'Your edited reel arrives within 24 hours.',
- facts:[['Send','Message us your footage, references and any ideas.'],['Discuss','Talk directly to your editor, with no middleman.'],['Suggestions','Get creative ideas for the edit before it starts.'],['Receive','Your edited reel arrives within 24 hours.']]},
+{id:'process',t:'Process',art:'horse',p:'Talk directly to your editor, with no middleman.',
+ facts:[['Send','Message us your footage, references and any ideas.'],['Discuss','Go through the edit with the person who is making it.'],['Suggestions','Get creative ideas for the edit before it starts.']]},
 {id:'book',t:'Booking',art:'sibyl',p:'Tell us what you are making. We will take it from there.'}];
 </script>
 <script>
@@ -245,8 +246,8 @@ const desc=w=>`${w[2].join(', ')} reel, ${mm(w[3])}.`;
 const list=c=>{const r=(c.more||[]).map(n=>`<li><button data-v="${n}"><h3>${by[n][1]}</h3><span>${desc(by[n])}</span></button></li>`).concat((c.facts||[]).map(f=>`<li><div><h3>${f[0]}</h3><span>${f[1]}</span></div></li>`));return r.length?`<ul class="list">${r.join('')}</ul>`:''};
 $('main').insertAdjacentHTML('beforeend',CHAPTERS.map((c,i)=>{const last=i===CHAPTERS.length-1,g=c.grid;
  const open=`<div class="open"><h2 class="h1">${c.t}</h2><p class="n1 cap">${c.p}</p>${c.vid?`<button class="vid pl" data-v="${c.vid}" aria-label="Play ${by[c.vid][1]}"><img src="work/${c.vid}.jpg" alt="" loading="lazy" style="object-position:50% 25%"></button>`:''}</div>`;
- if(last)return `<section class="chap" id="book">${open}<div class="panel"><h3 class="h4">Book a slot</h3><p class="n3" style="max-width:24em;margin-bottom:16px">Send us a WhatsApp message with your footage, your references and your deadline.</p><a class="btn" ${WA}>Book on WhatsApp</a><ul class="list"><li><a ${WA}><h3>WhatsApp</h3><span>+91 70162 81078</span></a></li><li><a href="${IG}"><h3>Instagram</h3><span>@biscoff.studios</span></a></li><li><a href="#delivery"><h3>Delivery</h3><span>Within 24 hours.</span></a></li><li><div><h3>Paintings</h3><span>Public domain works by Cot, Poussin, Bronzino, Leonardo, Panini, Friedrich, Brouwer, Bruegel, Holbein, Vermeer, Bonheur and Michelangelo.</span></div></li><li><div><h3>Images</h3><span>The Metropolitan Museum of Art Open Access and Wikimedia Commons.</span></div></li></ul><img class="logo" src="logo.png" alt="Biscoff Studios" width="1212" height="432" loading="lazy"></div></section>`;
- const feat=(c.a?`<article>${head(c.a)}<div class="stage rise">${c.a[2].map(reel).join('')}</div></article>`:'')+(c.b?`<article class="b">${head(c.b)}<div class="stage rise">${c.b[2].map(reel).join('')}</div></article>`:'')+(c.id==='delivery'?`<article>${head(['Sent today, back tomorrow','Four steps, one editor and nobody in between.'],`<a class="btn" ${WA}>Book a slot</a>`)}</article>`:'');
+ if(last)return `<section class="chap" id="book">${open}<div class="panel"><h3 class="h4">Book a slot</h3><p class="n3" style="max-width:24em;margin-bottom:16px">Send us a WhatsApp message with your footage, your references and your deadline.</p><a class="btn" ${WA}>Book on WhatsApp</a><ul class="list"><li><a ${WA}><h3>WhatsApp</h3><span>+91 70162 81078</span></a></li><li><a href="${IG}"><h3>Instagram</h3><span>@biscoff.studios</span></a></li></ul><img class="logo" src="logo.png" alt="Biscoff Studios" width="1212" height="432" loading="lazy"></div></section>`;
+ const feat=(c.a?`<article>${head(c.a)}<div class="stage rise">${c.a[2].map(reel).join('')}</div></article>`:'')+(c.b?`<article class="b">${head(c.b)}<div class="stage rise">${c.b[2].map(reel).join('')}</div></article>`:'')+(c.id==='process'?`<article>${head(['How it works','One editor, from your first message to the final cut.'],`<a class="btn" ${WA}>Book a slot</a>`)}</article>`:'');
  return `<section class="chap" id="${c.id}">${open}<div class="feat">${feat}</div><div class="panel">${g?`<div class="grid${g.length===2?' two':''}">${g.map((n,k)=>`<article class="card"><div class="art" style="background-image:url(art/${['smokers','wander','estate','ads','horse','storm'][(i*2+k)%6]}.webp);background-position:${k*40}% 60%">${reel(n).replace(/<em>.*<\/em>/,'')}</div><h3>${by[n][1]}</h3><p>${desc(by[n])}</p><button class="btn" data-v="${n}">Watch reel</button></article>`).join('')}</div>`:''}${list(c)}</div>${c.tink?`<div class="tink"><h3 class="h2">${c.tink[0]}</h3><p class="n1">${c.tink[1]}</p><button class="btn" data-v="${c.tink[2]}">Watch film</button><button class="vid pl rise" data-v="${c.tink[2]}" aria-label="Play ${by[c.tink[2]][1]}"><img src="work/${c.tink[2]}.jpg" alt="" loading="lazy"></button></div>`:''}<div class="gap"></div></section>`}).join(''));
 $('nav').innerHTML=CHAPTERS.map((c,i)=>`<a href="#${c.id}">${c.t}<b>${ROM[i]}</b></a>`).join('');
 $('drop').innerHTML=[['Talking head','#talking'],['Meta ads','#ads'],['Animation','#motion'],['Real estate','#estate']].map(([n,h])=>`<a href="${h}"><img src="biscuit.png" alt=""><span>${n}<small>${WORK.filter(w=>w[2].includes(n)).length} reels</small></span></a>`).join('')+'<button type="button" id="vall">View all reels ↗</button>';
