@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Biscoff Studios</title>
+<meta name="claude:search" content="Portfolio website for Biscoff Studios, a reel editing studio, titled The Biscoff Edition. Eleven numbered chapters, from talking heads and AI reels to delivery and booking, each open on a layered Renaissance-style painting with a giant title, then tear away to parchment holding playable reels. Has 48 reels with search and a video player.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Newsreader:opsz,wght@6..72,300;6..72,400&family=Imperial+Script&display=swap">
+<style>
+:root{color-scheme:light;--light:#f7f7ee;--dark:#292919;--paper:#dcdcd0;--mid:#5c5c4e;--grey:#737366;--g:12px;--gm:clamp(12px,1vw,16px);--side:20vw;--sans:"Inter Tight",Helvetica,Arial,sans-serif;--serif:Newsreader,Georgia,"Times New Roman",serif;--ease:cubic-bezier(.4,0,.2,1)}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}html.lenis{scroll-behavior:auto!important}
+body{margin:0;background:#000;color:var(--light);font:700 14px/1.1 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+img,video{display:block;max-width:100%}h1,h2,h3,p,ul{margin:0;padding:0;font:inherit}ul{list-style:none}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}
+:focus-visible{outline:1px solid currentColor;outline-offset:3px}
+[hidden]{display:none!important}
+#world,#lines{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#world{opacity:0;transition:opacity 1.4s var(--ease)}.ready #world{opacity:1}
+#lines{z-index:1;fill:none;stroke:#fff;stroke-width:1;opacity:.13;transition:opacity .4s}
+#lines>*{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.6s var(--ease)}#lines .on{stroke-dashoffset:0}
+.h1{font:700 72px/.9 var(--sans);letter-spacing:-.045em;text-wrap:pretty}
+.h2{font:700 64px/.9 var(--sans);letter-spacing:-.04em}
+.h4{font:700 32px/.95 var(--sans);letter-spacing:-.04em;text-wrap:pretty}
+.n1{font:300 clamp(32px,18.5px + 1.754vw,48px)/.96 var(--serif);letter-spacing:-.05em;text-wrap:pretty}
+.n3{font:400 20px/.99 var(--serif);letter-spacing:-.04em;text-wrap:pretty}
+.cap{margin-left:var(--gm);text-indent:calc(var(--gm)*-1)}
+.cap::first-letter{font:400 clamp(96px,75.8px + 2.63vw,120px)/0 "Imperial Script",cursive;letter-spacing:-.02em}
+/* header */
+header{position:fixed;inset:0 0 auto;z-index:20;height:50px;display:flex;align-items:center;gap:8px;padding:0 12px;font-weight:600;transition:color .3s}
+header::before{content:"";position:absolute;inset:0 0 -30px;z-index:-1;pointer-events:none;background:linear-gradient(#0009,#0000);transition:opacity .3s}
+.L-head header{color:var(--dark)}.L-head header::before{background:linear-gradient(#dcdcd0,#dcdcd000)}
+.brand{display:flex;align-items:center;gap:9px;width:calc(var(--side) - 4px);white-space:nowrap}.brand img{width:22px;height:22px}.brand i{font-style:normal;opacity:.6;margin-left:6px}
+header button,header .ig{height:34px;padding:5px 8px;border-radius:4px;display:flex;align-items:center;gap:7px;transition:background .2s,color .2s}
+header button:hover,header .ig:hover{background:#0009;color:#fff}.L-head header button:hover,.L-head header .ig:hover{background:#000;color:#fff}
+header svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.6}
+.pill{height:34px;padding:0 14px;border-radius:99px;background:#fff;color:#000;display:flex;align-items:center;margin-left:12px;white-space:nowrap;transition:background .3s,color .3s}.pill:hover{background:var(--paper)}
+.L-head .pill{background:#000;color:#fff}.L-head .pill:hover{background:var(--dark)}
+.sp{flex:1}#burger{display:none}
+#drop{position:absolute;top:50px;left:calc(var(--side) + 4px);width:220px;background:#fff;color:#000;border-radius:4px;overflow:hidden;opacity:0;visibility:hidden;transform:translateY(-6px);transition:.25s var(--ease)}
+#drop.on{opacity:1;visibility:visible;transform:none}#ed[aria-expanded=true]{background:#fff;color:#000}#ed svg{transition:transform .25s}#ed[aria-expanded=true] svg{transform:rotate(180deg)}
+#drop a,#drop button{display:flex;width:100%;height:auto;align-items:center;gap:10px;padding:9px 10px;border-radius:0}#drop a:hover,#drop button:hover{background:#ececec;color:#000}
+#drop img{width:24px;height:24px}#drop small{display:block;font-size:11px;font-weight:500;color:#6b6b6b;margin-top:4px}#drop button{justify-content:center;padding:15px}
+#find{position:absolute;top:2px;left:calc(var(--side) + 110px);width:min(640px,calc(100vw - var(--side) - 420px));color:#000;opacity:0;visibility:hidden;transform-origin:0 0;transform:scaleX(.3);transition:.3s var(--ease)}
+#find.on{opacity:1;visibility:visible;transform:none}
+#find label{display:flex;align-items:center;background:#f2f2f2;border-radius:4px;height:46px;padding:0 8px 0 16px}
+#find input{flex:1;border:0;background:none;font:600 16px/1 var(--sans);color:#000;height:44px;outline:0}#find label:focus-within{box-shadow:0 0 0 2px #000}
+#find input::-webkit-search-cancel-button{display:none}
+#find label button{height:24px;font-size:11px;background:#e0e0e0;text-transform:uppercase}
+#res{margin-top:2px;background:#fff;border-radius:4px;max-height:min(460px,70vh);overflow:auto;overscroll-behavior:contain}
+#res button{width:100%;height:auto;min-height:44px;padding:6px 16px;border-radius:0;justify-content:space-between;color:#000}#res button:hover,#res button:focus-visible{background:#ececec;color:#000}#res span{color:#6b6b6b;font-weight:500;flex:none}#res p{padding:15px 16px}
+/* the frame that opens the page and becomes the sidebar */
+#frame{position:absolute;z-index:3;left:50%;top:50svh;width:min(340px,100vw - 24px);height:464px;transform:translate(-50%,-50%);pointer-events:none;overflow:visible;fill:none;stroke:#f7f7ee;stroke-width:1.2;transition:opacity .5s}
+#frame rect{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.8s var(--ease)}.go #frame rect{stroke-dashoffset:0}
+#ttl,#nav,#tag,#legal{z-index:6;position:fixed;transition:top .9s var(--ease),left .9s var(--ease),width .9s var(--ease),color .3s,opacity .5s}
+#ttl{left:calc(50% - min(170px,50vw - 12px) + 20px);top:calc(50svh - 42px);font:700 28px/.9 var(--sans);letter-spacing:-.04em;opacity:0}.go #ttl{opacity:1}
+#ttl a{display:block;transform-origin:0 0;transition:transform .9s var(--ease)}#ttl i{font:400 1.62em/.4 "Imperial Script",cursive;letter-spacing:-.02em;margin:0 .03em 0 .01em;display:inline-block;transition:transform .4s var(--ease)}#ttl s{text-decoration:none;transition:opacity .4s}
+.ready #ttl{top:calc(50svh - 212px)}
+#tag{left:calc(50% - min(170px,50vw - 12px) + 20px);top:calc(50svh - 44px);opacity:0;font-size:18px}
+#nav{left:calc(50% - min(170px,50vw - 12px) + 20px);top:calc(50svh + 6px);width:min(300px,100vw - 64px);opacity:0}
+.ready #tag,.ready #nav{opacity:1;transition-delay:0s,0s,0s,0s,.5s}
+#nav a{display:flex;align-items:center;height:17px;font:700 17px/17px var(--sans);letter-spacing:-.04em;transition:opacity .3s}
+#nav a::before{content:"";order:1;flex:1;height:1px;margin:3px 6px 0;background:repeating-linear-gradient(90deg,currentColor 0 1px,#0000 1px 3px);clip-path:inset(0 100% 0 0);transition:clip-path .4s var(--ease)}
+#nav b{order:2;font:400 13px/17px var(--serif);letter-spacing:-.04em}
+#legal{left:12px;top:calc(100svh - 40px);opacity:0;font-size:11px;visibility:hidden}#legal a{font:400 11px/1.1 var(--serif);display:block;margin-top:1px}#legal a:hover{text-decoration:underline}
+@media(min-width:1000px){
+ .h1{font-size:clamp(120px,35.8px + 10.965vw,220px)}.h2{font-size:clamp(100px,66.3px + 4.386vw,140px)}
+ .side #ttl{left:12px;top:62px}.side #ttl a{transform:scale(.72)}.side #tag{opacity:0;transition-delay:0s}.side #frame{opacity:0}
+ .side #nav{left:12px;width:146px;top:calc(100svh - 288px);transition-delay:0s}.side #legal{opacity:1;visibility:visible}
+ .side #nav a:not([aria-current]):not(:hover){opacity:.62}#nav a:hover::before,.side #nav a[aria-current]::before{clip-path:inset(0)}
+ .side #ttl:hover s{opacity:0}.side #ttl:hover i{transform:translateX(-1.1em)}
+ .L-ttl #ttl,.L-nav #nav,.L-leg #legal{color:var(--dark)}
+}
+/* chapters */
+main{position:relative;z-index:2}#top{height:150svh}
+.chap{position:relative;margin-left:var(--side)}
+.open{min-height:140svh}
+.open h2{padding-top:56svh;transition:opacity .3s}
+.open .cap{max-width:75%;padding-top:11svh}
+.vid{display:block;position:relative;width:min(329px,60%);margin-top:32px}
+.vid img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.pl::after{content:"";position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-26px;border:1px solid #fffc;border-radius:5px;background:linear-gradient(135deg,#0009,#0006);backdrop-filter:blur(6px);transition:transform .3s var(--ease),background .3s}
+.pl::before{content:"";position:absolute;z-index:1;left:50%;top:50%;margin:-9px 0 0 -6px;border:9px solid #0000;border-left:16px solid #fff;border-right:0}
+.pl:hover::after{transform:scale(1.12);background:#000c}
+.feat{color:var(--dark);padding:130px var(--g) 150px 0;display:grid;gap:180px;min-height:90svh}
+.feat article{display:grid;gap:15px 24px}.feat .n3{max-width:25.5em}.feat .a{display:grid;gap:15px;align-content:start;justify-items:start}
+.feat .b{grid-template-columns:minmax(0,329px) minmax(0,1fr)}
+.btn{display:inline-flex;align-items:center;gap:6px;min-height:21px;padding:3px 4px 3px 6px;border-radius:3px;background:var(--light);color:var(--dark);border:1px solid var(--paper);font-size:11px;position:relative;transition:background .2s,color .2s}
+.btn::after{content:"↗";font-size:10px;line-height:11px;width:13px;text-align:center;border:1px solid var(--paper);border-radius:2px}.btn::before{content:"";position:absolute;inset:-12px -4px}
+.btn:hover{background:var(--paper)}.btn:active{background:var(--dark);color:var(--light)}
+.stage{position:relative;display:flex;justify-content:center;align-items:center;gap:3%;padding:30px 0}
+.reel{display:block;position:relative;flex:0 1 250px;border-radius:26px;background:#111;padding:6px;box-shadow:0 30px 50px -14px #29291966,0 4px 10px #29291933;transition:transform .5s var(--ease)}
+.reel img,.reel video{width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;border-radius:20px;background:#111}.reel video{position:absolute;inset:6px;width:calc(100% - 12px);height:calc(100% - 12px);opacity:0;transition:opacity .4s}.reel.play video{opacity:1}
+.stage .reel:nth-child(1){transform:translateY(34px)}.stage .reel:nth-child(2){transform:translateY(-14px)}.stage .reel:nth-child(3){transform:translateY(54px)}
+.stage .reel:hover,.card .reel:hover{transform:translateY(-8px) scale(1.02)}
+.reel em{position:absolute;left:14px;right:14px;bottom:16px;display:flex;justify-content:space-between;gap:8px;align-items:center;padding:8px 10px;border-radius:7px;background:#fff;color:#111;font:600 12px/1.15 var(--sans);box-shadow:0 6px 16px #0003}.reel em u{text-decoration:none;color:#5c5c4e;flex:none}
+.panel{background:var(--light);color:#000}
+.grid{display:grid;gap:12px;padding:20px 12px 65px;grid-template-columns:repeat(4,minmax(0,1fr))}
+.card:first-child{grid-column:span 2}.grid.two .card{grid-column:span 2}
+.art{display:grid;place-items:center;overflow:hidden;height:min(415px,60vw);background-size:cover;padding:26px 0}.art .reel{flex:none;height:360px;width:206px}
+.card h3{margin:14px 0 9px}.card p{color:var(--mid);margin-bottom:12px;max-width:27em}
+.list{background:var(--paper) var(--grain,none);padding:60px 12.8px;display:grid;grid-template-columns:1fr 1fr;gap:30px 12px}
+.list li>*{display:grid;grid-template-columns:156px minmax(0,240px);gap:12px;width:100%;transition:color .2s}.list span{color:#6a6a5d;font-weight:600}
+.list button:hover h3,.list a:hover h3{text-decoration:underline;text-underline-offset:2px}
+.gap{height:130svh}
+.tink{padding:36svh 6px 30svh 0}.tink .n1{margin:30px 0 14px;max-width:14em}.tink .vid{width:100%;margin-top:28px}
+#book{color:var(--dark)}#book .panel{padding:30px 12px 90px}#book .panel .h4{margin-bottom:60px}#book .list{background:none;padding:40px 0}#book .logo{width:min(420px,80%);height:auto;margin-top:70px}
+.mob{display:none}
+.rise{opacity:0;transform:translateY(26px);transition:opacity .7s var(--ease),transform .7s var(--ease)}.rise.in{opacity:1;transform:none}
+/* player */
+dialog{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:#000e;color:var(--light)}dialog[open]{display:grid;place-items:center;animation:fade .3s}@keyframes fade{from{opacity:0}}
+dialog video{height:min(calc(100dvh - 130px),900px);max-width:calc(100vw - 24px);background:#000}dialog.wide video{height:auto;width:min(1200px,calc(100vw - 24px));max-height:calc(100dvh - 130px)}
+#pt{position:absolute;left:16px;top:18px;right:70px}#pt span{opacity:.65;margin-left:8px}dialog button{position:absolute;width:44px;height:44px;display:grid;place-items:center;font:400 30px/1 var(--sans)}
+#px{right:8px;top:4px}#pp{left:8px;bottom:6px}#pn{right:8px;bottom:6px}
+.nogl .chap .open,.nogl #top{background:var(--art) center/cover;margin-left:calc(var(--side)*-1);padding-left:var(--side)}.nogl #top{margin:0;padding:0}.nogl .feat{background:var(--paper);margin-left:calc(var(--side)*-1);padding-left:var(--side)}
+@media(max-width:999px){
+ :root{--side:0px}
+ header{height:60px;background:#0000;transition:background .3s,color .3s}.side header{background:#000000f6}.side header::before{display:none}.L-head.side header{background:#dcdcd0f6}
+ .brand{width:auto;flex:1}.brand img{width:26px;height:26px}.brand i{display:block;margin:2px 0 0}.brand span{display:block}#ed,#se,header .ig,.sp{display:none}
+ #burger{display:grid;place-items:center;width:44px;height:44px;margin-right:-6px}#burger::before{content:"";width:22px;height:8px;border-block:2.5px solid currentColor}
+ #drop{left:0;right:0;top:60px;width:auto;border-radius:0;max-height:calc(100dvh - 60px);overflow:auto}#drop a,#drop button{padding:14px 16px}
+ #find{left:8px;top:66px;width:calc(100vw - 16px)}
+ #ttl,#nav,#tag{position:absolute}#nav a{height:17px}#legal{display:none}
+ .chap{padding:0}.open{min-height:112svh;padding:0 12px;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:26svh}.open h2{padding:0}.open .cap{max-width:none;padding-top:52px}
+ .vid{width:100%}.feat{padding:90px 12px 110px;gap:110px}.mob{display:block}.gap{height:120svh}.tink{padding:30svh 12px 20svh}
+ #book .panel{padding-inline:12px}
+}
+@media(min-width:700px) and (max-width:999px){.h1{font-size:120px}}
+@media(max-width:699px){
+ .feat .b{grid-template-columns:1fr}.stage{gap:2%;padding:34px 0}.reel{border-radius:16px;padding:4px}.reel img,.reel video{border-radius:12px}.reel video{inset:4px;width:calc(100% - 8px);height:calc(100% - 8px)}.stage .reel em{display:none}
+ .grid{display:flex;flex-direction:column;gap:38px}.art{height:460px}.art .reel{height:400px;width:229px}.list,#book .list{grid-template-columns:1fr;gap:24px}.list li>*{grid-template-columns:1fr;gap:5px}
+ .btn{font-size:14px;min-height:28px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}.rise{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<canvas id="world" aria-hidden="true"></canvas>
+<svg id="lines" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+<header>
+ <a class="brand" href="#top" aria-label="Biscoff Studios, back to top"><img src="biscuit.png" alt=""><span>Biscoff Studios<i>Portfolio ’26</i></span></a>
+ <button id="ed" aria-expanded="false" aria-controls="drop">Reels <svg viewBox="0 0 16 16"><path d="M3 6l5 5 5-5"/></svg></button>
+ <button id="se" aria-controls="find">Search <svg viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.6"/><path d="M10.5 10.5L15 15"/></svg></button>
+ <span class="sp"></span><a class="ig" href="https://www.instagram.com/biscoff.studios/">Instagram</a>
+ <a class="pill" href="#book">Book a slot</a><button id="burger" aria-label="Menu" aria-expanded="false" aria-controls="drop"></button>
+ <div id="drop"></div>
+ <div id="find" role="search"><label><input id="q" type="search" aria-label="Search reels" autocomplete="off" placeholder="Search reels"><button type="button" id="clr">Close</button></label><div id="res"></div></div>
+</header>
+<svg id="frame" aria-hidden="true"><rect width="100%" height="100%" pathLength="1"/></svg>
+<h1 id="ttl"><a href="#top" aria-label="The Biscoff Edition"><s>The</s><br><s>Bis</s><i>co</i><s>ff</s><br><s>Edition</s></a></h1>
+<p id="tag" class="n3">Reels, edited in 24 hours.<br>48 to watch.</p>
+<nav id="nav" aria-label="Chapters"></nav>
+<div id="legal">© Biscoff Studios<a href="https://www.instagram.com/biscoff.studios/">@biscoff.studios</a><a href="#book">Painting credits</a></div>
+<main id="main"><section id="top"></section></main>
+<dialog id="player" aria-labelledby="pt"><video id="pv" controls playsinline></video><p id="pt"></p><button id="px" aria-label="Close">×</button><button id="pp" aria-label="Previous reel">‹</button><button id="pn" aria-label="Next reel">›</button></dialog>
+<script>
+/* YOUR REELS: name of the files in "work", title, types, seconds ("wide" = horizontal) */
+const WORK=[
+ ["ai-product-video", "Leather tote, AI product film", ["AI", "Product"], 22],
+ ["meta-ads-4", "Fitness coaching: why wait for January?", ["Meta ads", "Talking head"], 54],
+ ["real-estate", "Villa community walkthrough", ["Real estate", "Talking head"], 65],
+ ["cafe-restaurants-1", "A table for one, restaurant film", ["Food"], 24],
+ ["ugc-video-1", "Education savings, explained", ["Talking head"], 48],
+ ["animation-video-6", "Why you can’t tickle yourself", ["Animation"], 62],
+ ["trending-topics-video-1", "POV: you’re the answer sheet", ["Trends"], 36],
+ ["ai-video-cafe-restaurants", "After-school café story", ["AI", "Food"], 28],
+ ["real-estate-1", "Luxury home interior film", ["Real estate"], 24],
+ ["ugc-video-1-1", "Earning online, founder to camera", ["Talking head"], 82],
+ ["meta-ads-2", "Travel business webinar", ["Meta ads", "Animation"], 78],
+ ["ugc-video-4", "Credit lessons, learned the hard way", ["Talking head"], 78],
+ ["product-launch-video-1", "Smartphone launch edit", ["Product"], 15],
+ ["ugc-video-15", "Editing effects, creator to camera", ["Talking head"], 16],
+ ["real-estate-video-horizontal", "Plot location from the air", ["Real estate"], 139, "wide"],
+ ["ugc-video-17", "Cloud services, IT company", ["Talking head"], 28],
+ ["meta-ads-3", "Fitness coaching for team leaders", ["Meta ads", "Talking head"], 31],
+ ["ugc-video-5", "Three steps to premium clients", ["Talking head"], 95],
+ ["animation-video-2", "The Gold Rush shopkeeper", ["Animation"], 49],
+ ["ugc-video-16", "Business offer, founder with a mic", ["Talking head"], 50],
+ ["cafe-restaurants-2", "Spices to stove, café kitchen", ["Food"], 18],
+ ["ugc-video-7", "Getting serious about clients", ["Talking head"], 17],
+ ["trending-topics-video-2", "Exam prep, game-trailer style", ["Trends"], 62],
+ ["ugc-video-18", "IT infrastructure, company intro", ["Talking head"], 31],
+ ["meta-ads", "Credit strategy, face to camera", ["Meta ads", "Talking head"], 61],
+ ["ugc-video-8", "Where your next client comes from", ["Talking head"], 120],
+ ["animation-video-4", "Bells for the buried", ["Animation"], 60],
+ ["ugc-video-4-1", "Online side income event", ["Talking head"], 59],
+ ["ugc-video-2", "Study advice from an IGCSE tutor", ["Talking head"], 68],
+ ["ugc-video-19", "Encourage yourself, motivational edit", ["Talking head"], 55],
+ ["product-launch-ugc-video", "A mural made from scratch", ["Talking head", "Product"], 70],
+ ["ugc-video-6", "For freelancers and agency owners", ["Talking head"], 84],
+ ["meta-ads-1", "Start an online travel agency", ["Meta ads", "Animation"], 68],
+ ["ugc-video-4-10", "Client talk by the car", ["Talking head"], 67],
+ ["trending-topics-video-3", "Classroom comedy skit", ["Trends"], 61],
+ ["ugc-video-6-1", "Starting without a mentor", ["Talking head"], 100],
+ ["product-service-video", "Villa maintenance team", ["Product"], 20],
+ ["ugc-video-9", "A student success message", ["Talking head"], 78],
+ ["meta-ads-5", "Staying fit while living abroad", ["Meta ads", "Talking head"], 50],
+ ["ugc-video-5-1", "A student’s first dollars", ["Talking head"], 89],
+ ["ugc-video-3-1", "Side income session, last spots", ["Talking head"], 33],
+ ["animation-video-1", "Why you jerk awake at night", ["Animation"], 69],
+ ["meta-ads-6", "Why you moved more back home", ["Meta ads", "Talking head"], 32],
+ ["animation-video-5", "The ghost light in the marsh", ["Animation"], 75],
+ ["product-reel", "Skincare Black Friday offer", ["Talking head", "Product"], 35],
+ ["ugc-video-7-1", "Event invitation, night version", ["Talking head"], 65],
+ ["product-launch-video-2", "Sock collection launch", ["Product"], 10],
+ ["ugc-video-2-1", "Free event invitation", ["Talking head"], 43]
+];
+/* THE ELEVEN CHAPTERS. a = three reels in a row, b = text beside two reels, grid = cards, more = reels in the list, facts = plain list entries */
+const CHAPTERS=[
+{id:'talking',t:'Talking head',art:'storm',p:'You record on your phone. We turn it into a reel people finish.',vid:'ugc-video-16',
+ a:['Your story, tightened','Pauses, repeats and fumbles come out. Your voice stays natural.',['ugc-video-1','ugc-video-4','ugc-video-1-1']],
+ b:['Captions in sync','Word by word, in a style that suits your page, with music and effects underneath.',['ugc-video-5','ugc-video-19']],
+ grid:['ugc-video-16','ugc-video-7','ugc-video-9'],more:['ugc-video-15','ugc-video-2','ugc-video-4-1','ugc-video-4-10','ugc-video-6-1','ugc-video-5-1','ugc-video-3-1','ugc-video-7-1','ugc-video-2-1']},
+{id:'ai',t:'AI reels',art:'mona',p:'Generated visuals, finished by an editor with captions, music and sound effects.',
+ b:['Films without a shoot','Products, places and characters that never had to stand in front of a camera.',['ai-product-video','ai-video-cafe-restaurants']],
+ facts:[['Story reels','A character, a problem and a payoff, all generated.'],['Impossible shots','Places, eras and camera moves you could not film.'],['Consistent look','One palette and one character from first shot to last.'],['Checked by hand','Odd hands, melted text and glitches are cut or redone.']]},
+{id:'motion',t:'Motion',art:'wander',p:'When there is nothing to film, we animate the idea instead.',
+ a:['Stories, drawn and moving','Explainers and short tales built from illustration, type and voice-over.',['animation-video-6','animation-video-2','animation-video-4']],
+ grid:['animation-video-1','animation-video-5'],facts:[['Kinetic type','Words that move with the meaning and the voice-over.'],['Explainers','A product or process broken into clear animated steps.'],['Brand motion','Intros, end cards and lower thirds in your colours.'],['Mixed with footage','Graphics layered around you, not over your face.']]},
+{id:'food',t:'Food',art:'smokers',p:'Café and restaurant films that make people hungry.',
+ b:['From stove to table','Kitchen close-ups, plating and atmosphere, cut to the beat.',['cafe-restaurants-1','cafe-restaurants-2']],
+ facts:[['Cafés','Short films for the counter, the kitchen and the menu.'],['Restaurants','The room, the plate and the people in one reel.']]},
+{id:'ads',t:'Meta ads',art:'ads',p:'Instagram and Facebook ads, cut so you can test one hook against another.',vid:'meta-ads-4',
+ a:['The first second matters','Every ad opens on the strongest line and ends on one clear action.',['meta-ads-4','meta-ads','meta-ads-3']],
+ grid:['meta-ads-2','meta-ads-5','meta-ads-6'],more:['meta-ads-1'],facts:[['Hook variations','The same body with different first seconds.'],['Works on mute','The offer reads on screen before the sound is on.'],['Safe margins','Text stays clear of the app’s buttons and captions.'],['Carousels','Instagram carousel posts, designed as one continuous picture.']]},
+{id:'product',t:'Product',art:'ermine',p:'Launches, offers and service films that put the product first.',
+ a:['Made to launch','Quick edits for new products, offers and services.',['product-launch-video-1','product-launch-ugc-video','product-service-video']],more:['product-reel','product-launch-video-2']},
+{id:'business',t:'Business',art:'amb',p:'For companies, consultants and agency owners with something to explain.',
+ b:['Clear on camera','Company introductions and service explainers that stay easy to follow.',['ugc-video-17','ugc-video-18']],grid:['ugc-video-8','ugc-video-6']},
+{id:'trends',t:'Trends',art:'pearl',p:'Skits, trailers and point-of-view reels in the format people are watching.',
+ a:['Made for the feed','Classroom comedy, a game-style trailer and a reel told by an answer sheet.',['trending-topics-video-1','trending-topics-video-2','trending-topics-video-3']]},
+{id:'estate',t:'Real estate',art:'estate',p:'Walkthroughs, interiors and aerial films for homes, plots and communities.',
+ b:['Walk them through it','A presenter on site or a quiet film of the rooms.',['real-estate','real-estate-1']],tink:['Seen from the air','Plot location and surroundings, filmed by drone in full width.','real-estate-video-horizontal']},
+{id:'delivery',t:'Delivery',art:'horse',p:'Your edited reel arrives within 24 hours.',
+ facts:[['Send','Message us your footage, references and any ideas.'],['Discuss','Talk directly to your editor, with no middleman.'],['Suggestions','Get creative ideas for the edit before it starts.'],['Receive','Your edited reel arrives within 24 hours.']]},
+{id:'book',t:'Booking',art:'sibyl',p:'Tell us what you are making. We will take it from there.'}];
+</script>
+<script>
+{
+const $=i=>document.getElementById(i),all=(s,e=document)=>[...e.querySelectorAll(s)],R=document.documentElement.classList,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const by=Object.fromEntries(WORK.map(w=>[w[0],w])),mm=n=>`${n/60|0}:${String(n%60).padStart(2,'0')}`,IG='https://www.instagram.com/biscoff.studios/',ROM='I II III IV V VI VII VIII IX X XI XII'.split(' ');
+const reel=n=>`<button class="reel" data-v="${n}" aria-label="Play ${by[n][1]}"><img src="work/${n}.jpg" alt="" loading="lazy" width="450" height="800"><em>${by[n][1]}<u>${mm(by[n][3])}</u></em></button>`;
+const head=(f,x='')=>`<div class="a"><h3 class="h4">${f[0]}</h3><p class="n3">${f[1]}</p>${x||`<button class="btn" data-v="${f[2][0]}">Watch reel</button>`}</div>`;
+const desc=w=>`${w[2].join(', ')} reel, ${mm(w[3])}.`;
+const list=c=>{const r=(c.more||[]).map(n=>`<li><button data-v="${n}"><h3>${by[n][1]}</h3><span>${desc(by[n])}</span></button></li>`).concat((c.facts||[]).map(f=>`<li><div><h3>${f[0]}</h3><span>${f[1]}</span></div></li>`));return r.length?`<ul class="list">${r.join('')}</ul>`:''};
+$('main').insertAdjacentHTML('beforeend',CHAPTERS.map((c,i)=>{const last=i===CHAPTERS.length-1,g=c.grid;
+ const open=`<div class="open"><h2 class="h1">${c.t}</h2><p class="n1 cap">${c.p}</p>${c.vid?`<button class="vid pl" data-v="${c.vid}" aria-label="Play ${by[c.vid][1]}"><img src="work/${c.vid}.jpg" alt="" loading="lazy" style="object-position:50% 25%"></button>`:''}</div>`;
+ if(last)return `<section class="chap" id="book">${open}<div class="panel"><h3 class="h4">Book a slot</h3><p class="n3" style="max-width:24em;margin-bottom:16px">Send us a message on Instagram with your footage, your references and your deadline.</p><a class="btn" href="${IG}">Message us</a><ul class="list"><li><a href="${IG}"><h3>Instagram</h3><span>@biscoff.studios</span></a></li><li><a href="#delivery"><h3>Delivery</h3><span>Within 24 hours.</span></a></li><li><div><h3>Paintings</h3><span>Public domain works by Cot, Poussin, Bronzino, Leonardo, Panini, Friedrich, Brouwer, Bruegel, Holbein, Vermeer, Bonheur and Michelangelo.</span></div></li><li><div><h3>Images</h3><span>The Metropolitan Museum of Art Open Access and Wikimedia Commons.</span></div></li></ul><img class="logo" src="logo.png" alt="Biscoff Studios" width="1212" height="432" loading="lazy"></div></section>`;
+ const feat=(c.a?`<article>${head(c.a)}<div class="stage rise">${c.a[2].map(reel).join('')}</div></article>`:'')+(c.b?`<article class="b">${head(c.b)}<div class="stage rise">${c.b[2].map(reel).join('')}</div></article>`:'')+(c.id==='delivery'?`<article>${head(['Sent today, back tomorrow','Four steps, one editor and nobody in between.'],`<a class="btn" href="${IG}">Send footage</a>`)}</article>`:'');
+ return `<section class="chap" id="${c.id}">${open}<div class="feat">${feat}</div><div class="panel">${g?`<div class="grid${g.length===2?' two':''}">${g.map((n,k)=>`<article class="card"><div class="art" style="background-image:url(art/${['smokers','wander','estate','ads','horse','storm'][(i*2+k)%6]}.webp);background-position:${k*40}% 60%">${reel(n).replace(/<em>.*<\/em>/,'')}</div><h3>${by[n][1]}</h3><p>${desc(by[n])}</p><button class="btn" data-v="${n}">Watch reel</button></article>`).join('')}</div>`:''}${list(c)}</div>${c.tink?`<div class="tink"><h3 class="h2">${c.tink[0]}</h3><p class="n1">${c.tink[1]}</p><button class="btn" data-v="${c.tink[2]}">Watch film</button><button class="vid pl rise" data-v="${c.tink[2]}" aria-label="Play ${by[c.tink[2]][1]}"><img src="work/${c.tink[2]}.jpg" alt="" loading="lazy"></button></div>`:''}<div class="gap"></div></section>`}).join(''));
+$('nav').innerHTML=CHAPTERS.map((c,i)=>`<a href="#${c.id}">${c.t}<b>${ROM[i]}</b></a>`).join('');
+$('drop').innerHTML=[['Talking head','#talking'],['Meta ads','#ads'],['Animation','#motion'],['Real estate','#estate']].map(([n,h])=>`<a href="${h}"><img src="biscuit.png" alt=""><span>${n}<small>${WORK.filter(w=>w[2].includes(n)).length} reels</small></span></a>`).join('')+'<button type="button" id="vall">View all reels ↗</button>';
+// fine paper grain for the list panels
+{const c=document.createElement('canvas');c.width=c.height=160;const x=c.getContext('2d'),d=x.createImageData(160,160);for(let i=0;i<d.data.length;i+=4){const v=Math.random()*70|0;d.data[i]=d.data[i+1]=v+90;d.data[i+2]=v+70;d.data[i+3]=Math.random()*26}x.putImageData(d,0,0);document.documentElement.style.setProperty('--grain',`url(${c.toDataURL()})`)}
+// drafting lines, regrouped for every chapter
+{const P=['M0 720L1280 0','M0 0L1280 720','M470 0V720','M810 0V720','M640 0V720','M0 256H470','M810 464H1280','M260 128H470V256H260Z','M340 128V256M260 176H340','M810 464H1020V592H810Z','M940 464V592M940 544H1020','M470 128A464 464 0 0 0 6 592','M810 592A464 464 0 0 0 1274 128','M220 720A420 420 0 0 1 1060 720','M220 0A420 420 0 0 0 1060 0'],C=[[640,360,232],[640,360,144],[640,360,376],[470,360,170],[810,360,170]];
+$('lines').innerHTML=P.map(d=>`<path pathLength="1" d="${d}"/>`).join('')+C.map(c=>`<circle pathLength="1" cx="${c[0]}" cy="${c[1]}" r="${c[2]}"/>`).join('')}
+window.LINES=n=>[...$('lines').children].forEach((e,k)=>e.classList.toggle('on',n===0?k<13&&k!==4:(k*7+n*5)%11<5));
+// open on the drawn frame, then bring in the painting
+const go=()=>{R.add('go');LINES(0)};requestAnimationFrame(()=>requestAnimationFrame(go));
+let ready=0;window.READY=()=>{if(ready)return;ready=1;setTimeout(()=>R.add('ready'),calm?0:Math.max(0,2100-performance.now()))};setTimeout(READY,7000);
+// smooth wheel scrolling, as on the reference
+let lenis=null;window.LENIS=()=>{if(calm||!window.Lenis)return;lenis=new Lenis({lerp:.12});const f=t=>{lenis.raf(t);requestAnimationFrame(f)};requestAnimationFrame(f)};
+const to=id=>{const e=$(id);if(!e)return;const y=e.getBoundingClientRect().top+scrollY+(id==='top'?-scrollY:0);shut();lenis?lenis.scrollTo(id==='top'?0:y,{duration:1.4}):scrollTo({top:id==='top'?0:y,behavior:calm?'auto':'smooth'})};
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a){e.preventDefault();to(a.hash.slice(1));return}const v=e.target.closest('[data-v]');if(v){const box=v.closest('.chap'),ids=box?[...new Set(all('[data-v]',box).map(x=>x.dataset.v))]:shown;play(ids,ids.indexOf(v.dataset.v))}if(!e.target.closest('header'))shut()});
+// menus
+const drop=o=>{$('drop').classList.toggle('on',o);$('ed').setAttribute('aria-expanded',o);$('burger').setAttribute('aria-expanded',o)},find=o=>{$('find').classList.toggle('on',o);if(o){look();$('q').focus({preventScroll:true})}};
+const shut=()=>{drop(false);find(false)};
+$('ed').onclick=$('burger').onclick=()=>{const o=!$('drop').classList.contains('on');find(false);drop(o)};$('se').onclick=$('vall').onclick=()=>{drop(false);find(true)};
+$('clr').onclick=()=>{if($('q').value){$('q').value='';look();$('q').focus()}else{find(false);$('se').focus()}};
+let shown=[];const look=()=>{const q=$('q').value.trim().toLowerCase();shown=WORK.filter(w=>!q||(w[1]+' '+w[2].join(' ')).toLowerCase().includes(q)).map(w=>w[0]);$('clr').textContent=q?'Clear':'Close';$('res').innerHTML=shown.map(n=>`<button type="button" data-v="${n}">${by[n][1]}<span>${mm(by[n][3])}</span></button>`).join('')||'<p>No reels match that. Try fitness, café or animation.</p>'};
+$('q').oninput=look;$('res').addEventListener('wheel',e=>e.stopPropagation());$('res').dataset.lenisPrevent='';
+addEventListener('keydown',e=>{if(e.key==='Escape')shut()});
+// player
+let L=[],n=0;const play=(ids,i)=>{L=ids;n=(i+L.length)%L.length;const w=by[L[n]],v=$('pv');$('player').className=w[4]||'';v.poster=`work/${w[0]}.jpg`;v.src=`work/${w[0]}.mp4`;$('pt').innerHTML='';$('pt').append(w[1]);const s=document.createElement('span');s.textContent=desc(w);$('pt').append(s);all('.reel video').forEach(x=>x.pause());if(!$('player').open){$('player').showModal();lenis?.stop()}v.play().catch(()=>{})};
+$('px').onclick=()=>$('player').close();$('pp').onclick=()=>play(L,n-1);$('pn').onclick=()=>play(L,n+1);$('player').onclick=e=>{if(e.target===$('player'))$('player').close()};
+$('player').onclose=()=>{const v=$('pv');v.pause();v.removeAttribute('src');v.load();lenis?.start()};
+// reels play silently while they are on screen
+const seen=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.12});all('.rise').forEach(e=>seen.observe(e));
+if(!calm){const io=new IntersectionObserver(es=>es.forEach(({target:b,isIntersecting:on})=>{let v=b.querySelector('video');if(on&&!$('player').open){if(!v){v=document.createElement('video');v.muted=v.loop=v.playsInline=true;v.setAttribute('aria-hidden','true');v.tabIndex=-1;v.src=`work/${b.dataset.v}.mp4`;v.onplaying=()=>b.classList.add('play');b.insertBefore(v,b.querySelector('em'))}v.play().catch(()=>{})}else if(v){v.pause();if(!on){b.classList.remove('play');v.removeAttribute('src');v.load();v.remove()}}}),{threshold:.35});all('.reel').forEach(b=>io.observe(b))}
+// what is under each fixed piece of text decides if it is light or dark
+const secs=CHAPTERS.map(c=>$(c.id)),navs=[...$('nav').children];let cur=-1;
+const themed=()=>{const H=innerHeight,z=secs.map((s,i)=>{const b=s.getBoundingClientRect();if(i===secs.length-1)return[b.top-H*.28,1e6];const f=s.querySelector('.feat').getBoundingClientRect();return[f.top+20,f.bottom+30]}),on=y=>z.some(([a,b])=>y>a&&y<b);
+R.toggle('side',scrollY>60);R.toggle('L-head',on(25));R.toggle('L-ttl',on(90));R.toggle('L-nav',on(H-190));R.toggle('L-leg',on(H-25));
+let c=0;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<H*.55)c=i+1});if(c!==cur){cur=c;navs.forEach((a,i)=>i===c-1?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));LINES(c)}};
+addEventListener('scroll',themed,{passive:true});addEventListener('resize',themed);themed();
+CHAPTERS.forEach((c,i)=>secs[i].style.setProperty('--art',`url(art/${c.art==='pearl'?'mona':c.art}.webp)`));$('top').style.setProperty('--art','url(art/storm.webp)');
+const hot=window.claude?.hot;hot?.snapshot?.(()=>[$('q').value]);hot?.ready?.(d=>{if(Array.isArray(d)&&typeof d[0]==='string')$('q').value=d[0]});
+}
+</script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" onload="LENIS()"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script src="world.js"></script>
+</body>
+</html>
